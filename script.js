@@ -144,49 +144,6 @@
     }
   }
 
-  // Smooth number count-up for hero highlights strip
-  const counters = Array.from(document.querySelectorAll("[data-count-to]"));
-  if (motionOk && counters.length > 0 && "IntersectionObserver" in window) {
-    const animateCounter = (el) => {
-      const target = Number(el.getAttribute("data-count-to"));
-      const suffix = el.getAttribute("data-count-suffix") || "";
-      if (!Number.isFinite(target)) return;
-      const duration = 680;
-      const start = performance.now();
-
-      const step = (now) => {
-        const progress = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        const value = Math.round(eased * target);
-        el.textContent = `${value}${suffix}`;
-        if (progress < 1) {
-          window.requestAnimationFrame(step);
-        } else {
-          el.textContent = `${target}${suffix}`;
-        }
-      };
-
-      window.requestAnimationFrame(step);
-    };
-
-    const strip = document.querySelector(".highlights");
-    if (strip) {
-      const counterObserver = new IntersectionObserver(
-        (entries, obs) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              for (const el of counters) animateCounter(el);
-              obs.disconnect();
-              break;
-            }
-          }
-        },
-        { threshold: 0.3 }
-      );
-      counterObserver.observe(strip);
-    }
-  }
-
   // Fallback section scroll-reveal when native view() timelines are unsupported
   const supportsViewTimeline =
     window.CSS &&
