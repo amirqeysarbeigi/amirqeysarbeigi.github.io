@@ -73,8 +73,8 @@
       <nav class="site-nav" aria-label="Primary">
         <ul>
           <li><a href="#research">Research</a></li>
-          <li><a href="#projects">Projects</a></li>
           <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
           <li><a href="#background">Background</a></li>
           <li><a href="#teaching">Teaching</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -136,7 +136,6 @@
 
     <section id="research" class="section-row" aria-labelledby="research-heading">
       <div class="section-label">
-        <p class="eyebrow">01 / Research</p>
         <h2 id="research-heading">Research &amp; <br>publications</h2>
       </div>
       <div class="section-content">
@@ -204,9 +203,43 @@
       </div>
     </section>
 
+    <section id="experience" class="section-row" aria-labelledby="experience-heading">
+      <div class="section-label">
+        <h2 id="experience-heading">Research &amp; <br>industry</h2>
+      </div>
+      <div class="section-content">
+        <div class="record-list">
+          <article class="record">
+            <div class="record-heading">
+              <h3>Research Assistant</h3>
+              <p class="date">Sep 2025 &ndash; Present</p>
+            </div>
+            <p class="record-org">Sharif University of Technology &middot; <a href="https://github.com/rohban-lab" target="_blank" rel="noopener noreferrer">RIML Lab</a> (supervised by <a href="https://sina.sharif.edu/~rohban/" target="_blank" rel="noopener noreferrer">Prof. Mohammad Hossein Rohban</a>)</p>
+            <ul class="record-bullets">
+              <li>Building <em>OpenProblem</em>, a multi-agent pipeline extracting and verifying proof techniques from research papers to benchmark whether models can identify genuine mathematical methods.</li>
+              <li>Conducting M.Sc. thesis research on cost&ndash;reliability trade-offs and uncertainty-aware loops in long-horizon language agents.</li>
+              <li>Contributing to lab research across LLM reasoning evaluation, abductive reasoning, and RL post-training.</li>
+            </ul>
+          </article>
+
+          <article class="record">
+            <div class="record-heading">
+              <h3>Data Scientist</h3>
+              <p class="date">Jun 2023 &ndash; Mar 2024</p>
+            </div>
+            <p class="record-org">Satpay &middot; Tehran, Iran</p>
+            <ul class="record-bullets">
+              <li>Independently built and delivered the code and model for a banking app&rsquo;s KYC identity verification service matching customer selfies to national ID photos during sign-up.</li>
+              <li>Fine-tuned face detection and recognition models on 500 ID&ndash;selfie pairs using TensorFlow and OpenCV, served via a FastAPI endpoint with Python multiprocessing and MongoDB logging.</li>
+              <li>Prototyped an LLM tool for HR to surface bottlenecks in software development workflows, and wrote SQL queries and stored procedures for operational reporting.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="projects" class="section-row" aria-labelledby="projects-heading">
       <div class="section-label">
-        <p class="eyebrow">02 / Projects</p>
         <h2 id="projects-heading">Selected <br>engineering</h2>
       </div>
       <div class="section-content">
@@ -340,45 +373,8 @@
       </div>
     </section>
 
-    <section id="experience" class="section-row" aria-labelledby="experience-heading">
-      <div class="section-label">
-        <p class="eyebrow">03 / Experience</p>
-        <h2 id="experience-heading">Research &amp; <br>industry</h2>
-      </div>
-      <div class="section-content">
-        <div class="record-list">
-          <article class="record">
-            <div class="record-heading">
-              <h3>Research Assistant</h3>
-              <p class="date">Sep 2025 &ndash; Present</p>
-            </div>
-            <p class="record-org">Sharif University of Technology &middot; <a href="https://github.com/rohban-lab" target="_blank" rel="noopener noreferrer">RIML Lab</a> (supervised by <a href="https://sina.sharif.edu/~rohban/" target="_blank" rel="noopener noreferrer">Prof. Mohammad Hossein Rohban</a>)</p>
-            <ul class="record-bullets">
-              <li>Co-authored <em>AbductionBench</em> (arXiv:2611.10705), co-developing the evaluation suite, task taxonomy, and reasoning-trace experiments across 8 LLMs, 27 datasets, and 10 domains.</li>
-              <li>Co-authored <em>Debate as Reward</em> (arXiv:2604.16723), working on the SFT + RL post-training paradigm, diagnosing reward-hacking patterns in training logs, and helping design the multi-agent reward function.</li>
-              <li>Building <em>OpenProblem</em>, a multi-agent pipeline extracting and verifying proof techniques from research papers, alongside thesis work on cost&ndash;reliability trade-offs in long-horizon agents.</li>
-            </ul>
-          </article>
-
-          <article class="record">
-            <div class="record-heading">
-              <h3>Data Scientist</h3>
-              <p class="date">Jun 2023 &ndash; Mar 2024</p>
-            </div>
-            <p class="record-org">Satpay &middot; Tehran, Iran</p>
-            <ul class="record-bullets">
-              <li>Independently built and delivered the code and model for a banking app&rsquo;s KYC identity verification service matching customer selfies to national ID photos during sign-up.</li>
-              <li>Fine-tuned face detection and recognition models on 500 ID&ndash;selfie pairs using TensorFlow and OpenCV, served via a FastAPI endpoint with Python multiprocessing and MongoDB logging.</li>
-              <li>Prototyped an LLM tool for HR to surface bottlenecks in software development workflows, and wrote SQL queries and stored procedures for operational reporting.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <section id="background" class="section-row" aria-labelledby="background-heading">
       <div class="section-label">
-        <p class="eyebrow">04 / Background</p>
         <h2 id="background-heading">Education, <br>honors &amp; skills</h2>
       </div>
       <div class="section-content">
@@ -391,7 +387,6 @@
             <p class="record-org">Sharif University of Technology &middot; Tehran, Iran</p>
             <div class="record-notes">
               <p>Research group: <a href="https://github.com/rohban-lab" target="_blank" rel="noopener noreferrer">Robust and Interpretable Machine Learning (RIML) Lab</a> &middot; Supervised by <a href="https://sina.sharif.edu/~rohban/" target="_blank" rel="noopener noreferrer">Prof. Mohammad Hossein Rohban</a>.</p>
-              <p>Ranked 25th nationwide in Iran&rsquo;s Computer Engineering M.Sc. entrance examination.</p>
             </div>
           </article>
 
@@ -432,7 +427,7 @@
         </ul>
 
         <p class="honors-note">
-          Also: <strong>4th Place Individually</strong>, Computeronic VIP Cup (Computer Vision Competition) &middot; <strong>First&#8209;Phase Qualifier</strong>, Iran National Computer Olympiad.
+          Also: <strong>4th Place Individually</strong>, Computeronic VIP Cup (Computer Vision Competition).
         </p>
 
         <div class="skills-block">
@@ -471,36 +466,28 @@
           <div class="disclosure-body">
             <ul class="hairline-list">
               <li>
-                <span class="hairline-title">Multi-Agent Reinforcement Learning</span>
-                <span class="hairline-meta">Prof. M. H. Rohban &middot; Semester 3</span>
-              </li>
-              <li>
                 <span class="hairline-title">Natural Language Processing</span>
-                <span class="hairline-meta">Transformers, scaling, reasoning &amp; RAG &middot; Semester 3</span>
+                <span class="hairline-meta">Transformers, scaling, reasoning &amp; RAG</span>
               </li>
               <li>
                 <span class="hairline-title">Advanced AI (Neuro-Symbolic AI)</span>
-                <span class="hairline-meta">Logic, KRR &amp; neuro-symbolic integration &middot; Semester 3</span>
-              </li>
-              <li>
-                <span class="hairline-title">Speech Processing</span>
-                <span class="hairline-meta">HMMs, DSP, vocoders &amp; AudioLLMs &middot; Semester 3</span>
+                <span class="hairline-meta">Logic, KRR &amp; neuro-symbolic integration</span>
               </li>
               <li>
                 <span class="hairline-title">Deep Learning</span>
-                <span class="hairline-meta">Dr. Soleymani &middot; Semester 2</span>
+                <span class="hairline-meta">Dr. Soleymani</span>
               </li>
               <li>
                 <span class="hairline-title">Stochastic Processes &amp; Statistics</span>
-                <span class="hairline-meta">Dr. Najafi &middot; Semesters 1&ndash;2</span>
+                <span class="hairline-meta">Dr. Najafi</span>
               </li>
               <li>
                 <span class="hairline-title">System 2 Reasoning in AI</span>
-                <span class="hairline-meta">Seminar &amp; survey &middot; Semester 2</span>
+                <span class="hairline-meta">Seminar &amp; survey</span>
               </li>
               <li>
                 <span class="hairline-title">Machine Learning &amp; Linear Algebra</span>
-                <span class="hairline-meta">Dr. Jafari, Dr. Talebi &middot; Semester 1</span>
+                <span class="hairline-meta">Dr. Jafari, Dr. Talebi</span>
               </li>
             </ul>
           </div>
@@ -510,13 +497,12 @@
 
     <section id="teaching" class="section-row" aria-labelledby="teaching-heading">
       <div class="section-label">
-        <p class="eyebrow">05 / Teaching</p>
         <h2 id="teaching-heading">Teaching &amp; <br>leadership</h2>
       </div>
       <div class="section-content">
         <div class="teaching-summary">
           <p>
-            Teaching assistant across graduate and undergraduate courses in reinforcement learning, machine learning, systems analysis, and programming. At Sharif University of Technology, I serve as a Teaching Assistant for <strong>Multi-Agent Reinforcement Learning</strong>.
+            Teaching assistant across graduate and undergraduate courses in reinforcement learning, machine learning, systems analysis, and programming. At Sharif University of Technology, I serve as a Teaching Assistant and <strong>Project Head</strong> for <strong>Multi-Agent Reinforcement Learning</strong>.
           </p>
           <p>
             At Imam Khomeini International University, I served as Chief Teaching Assistant for both <strong>Programming Fundamentals</strong> (leading 9 TAs and running workshops for 64 students) and <strong>Systems Analysis and Design</strong> (leading 6 TAs and advising project teams), as well as Teaching Assistant for <strong>Machine Learning</strong>.
@@ -533,9 +519,9 @@
           <div class="disclosure-body">
             <ul class="hairline-list hairline-list--stacked">
               <li>
-                <span class="hairline-title">Multi-Agent Reinforcement Learning &mdash; Teaching Assistant</span>
+                <span class="hairline-title">Multi-Agent Reinforcement Learning &mdash; Teaching Assistant &amp; Project Head</span>
                 <span class="hairline-meta">Sharif University of Technology &middot; Fall 2026</span>
-                <span class="hairline-desc">Weekly discussion sections, reading guides, and MARL-LLM project mentoring.</span>
+                <span class="hairline-desc">Head of course projects: overseeing project design, reading guides, weekly discussion sections, and MARL-LLM project mentoring.</span>
               </li>
               <li>
                 <span class="hairline-title">Systems Analysis and Design &mdash; Chief Teaching Assistant</span>
@@ -570,7 +556,6 @@
 
     <section id="contact" class="section-row" aria-labelledby="contact-heading">
       <div class="section-label">
-        <p class="eyebrow">06 / Contact</p>
         <h2 id="contact-heading">Get in touch</h2>
       </div>
       <div class="section-content">

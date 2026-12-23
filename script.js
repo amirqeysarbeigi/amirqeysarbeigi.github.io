@@ -143,8 +143,8 @@
 
   const commands = [
     { group: "Sections", label: "Research & publications", hint: "#research", action: () => { location.hash = "#research"; } },
-    { group: "Sections", label: "Selected engineering", hint: "#projects", action: () => { location.hash = "#projects"; } },
     { group: "Sections", label: "Experience", hint: "#experience", action: () => { location.hash = "#experience"; } },
+    { group: "Sections", label: "Selected engineering", hint: "#projects", action: () => { location.hash = "#projects"; } },
     { group: "Sections", label: "Education, honors & skills", hint: "#background", action: () => { location.hash = "#background"; } },
     { group: "Sections", label: "Teaching & leadership", hint: "#teaching", action: () => { location.hash = "#teaching"; } },
     { group: "Sections", label: "Contact", hint: "#contact", action: () => { location.hash = "#contact"; } },
