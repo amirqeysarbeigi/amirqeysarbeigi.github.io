@@ -20,6 +20,7 @@
   <meta name="twitter:description" content="Machine Learning Engineer &amp; M.Sc. student at Sharif University of Technology.">
   <meta name="twitter:image" content="https://amirqeysarbeigi.github.io/assets/amir.jpg">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -71,11 +72,13 @@
           <li><a href="#projects">Projects</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#background">Background</a></li>
+          <li><a href="#teaching">Teaching</a></li>
           <li><a href="#contact">Contact</a></li>
-          <li><a class="nav-cv" href="resume/cv.pdf" target="_blank" rel="noopener noreferrer">CV <span aria-hidden="true">&#8599;</span></a></li>
+          <li><a class="nav-cv" href="resume/cv.pdf" target="_blank" rel="noopener noreferrer">CV <span class="arrow-ext" aria-hidden="true">&#8599;</span></a></li>
         </ul>
       </nav>
     </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="main-content" tabindex="-1" class="container">
@@ -93,7 +96,7 @@
             My thesis examines how cost, uncertainty, and reliability evolve as language agents perform long-horizon, multi-step tasks.
           </p>
           <p>
-            Previously, I worked as a Data Scientist at Satpay, where I independently built and shipped a production facial-recognition identity verification (KYC) service with TensorFlow, OpenCV, FastAPI, and MongoDB. I hold a B.Sc. in Software Engineering from Imam Khomeini International University (GPA 18.2/20, 2nd in cohort).
+            Previously, I worked as a Data Scientist at Satpay, where I independently built and delivered the code and model for a banking app&rsquo;s facial-recognition identity verification (KYC) service using TensorFlow, OpenCV, FastAPI, and MongoDB. I hold a B.Sc. in Software Engineering from Imam Khomeini International University (GPA 18.2/20, 2nd in cohort).
           </p>
         </div>
 
@@ -113,6 +116,25 @@
         <img src="assets/amir.jpg" alt="Portrait of Amirhossein Qeysarbeigi" width="640" height="640" fetchpriority="high">
         <figcaption>Tehran, Iran</figcaption>
       </figure>
+
+      <dl class="highlights" aria-label="Selected highlights">
+        <div class="highlight-item">
+          <dt>arXiv preprints</dt>
+          <dd>2</dd>
+        </div>
+        <div class="highlight-item">
+          <dt>AbductionBench datasets</dt>
+          <dd>27</dd>
+        </div>
+        <div class="highlight-item">
+          <dt>M.Sc. Konkur rank</dt>
+          <dd>25th</dd>
+        </div>
+        <div class="highlight-item">
+          <dt>B.Sc. cohort rank &middot; 18.2/20</dt>
+          <dd>2nd</dd>
+        </div>
+      </dl>
     </section>
 
     <section id="research" class="section-row" aria-labelledby="research-heading">
@@ -128,7 +150,7 @@
           </p>
         </div>
 
-        <h3 class="subhead">Selected preprints</h3>
+        <p class="subhead">Selected preprints</p>
         <div class="entry-stack">
           <article class="publication">
             <p class="item-meta">arXiv preprint &middot; November 2026</p>
@@ -160,7 +182,7 @@
               Moein Salimi, Babak Hosseini Mohtasham, Amin Aghakasiri, Mahdi Naieni, <span class="author-self">Amir Hossein Qeysarbeigi</span>, Mohammad Masih Shalchian Nazer, Zahra Azar, Mahdi Jafari Siavoshani, Mohammad Hossein Rohban
             </p>
             <p class="item-desc">
-              Multi-agent judge reward decoupling methodological validation from implementation details, optimized with an unbiased GRPO formulation on problem&ndash;solution pairs from ICLR 2024 and NeurIPS 2025 to curb reward hacking in scientific idea generation.
+              Multi-agent judge reward decoupling methodological validation from implementation details, optimized with an unbiased GRPO formulation on problem&ndash;solution pairs from ICLR 2024 and NeurIPS 2025 to curb reward hacking in scientific idea generation. Primarily worked on the SFT + RL post-training paradigm: analyzed training logs to identify reward-hacking patterns and helped design the multi-agent reward formulation to stabilize learning signal transfer.
             </p>
             <div class="item-links">
               <a href="https://arxiv.org/abs/2604.16723" target="_blank" rel="noopener noreferrer">arXiv:2604.16723 <span aria-hidden="true">&#8599;</span></a>
@@ -179,77 +201,100 @@
       <div class="section-content">
         <div class="entry-stack">
           <article class="project">
-            <p class="item-meta">Python &middot; Docling &middot; MiniLM &middot; SQLite</p>
             <h3>
               <a href="https://github.com/amirqeysarbeigi/paper-ai" target="_blank" rel="noopener noreferrer">
                 Paper AI &mdash; Local PDF Evidence Retrieval
               </a>
             </h3>
+            <ul class="tag-list" aria-label="Technologies used">
+              <li>Python</li>
+              <li>Docling</li>
+              <li>MiniLM</li>
+              <li>SQLite</li>
+            </ul>
             <p class="item-desc">
               CLI tool for local research PDF ingestion, section-aware chunking, normalized MiniLM embeddings, exact NumPy dot-product ranking, and page-cited Markdown/JSON retrieval with same-page figure and table linking. Uses transactional SQLite generation rebuilds and file locks for safe incremental indexing.
             </p>
             <div class="item-links">
-              <a href="https://github.com/amirqeysarbeigi/paper-ai" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a>
+              <a href="https://github.com/amirqeysarbeigi/paper-ai" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow-ext" aria-hidden="true">&#8599;</span></a>
             </div>
           </article>
 
           <article class="project">
-            <p class="item-meta">Qwen2.5-0.5B &middot; PyTorch &middot; LoRA</p>
             <h3>
               <a href="https://github.com/amirqeysarbeigi/text-to-sql-lora" target="_blank" rel="noopener noreferrer">
                 Text-to-SQL with Low-Rank Attention Adapters
               </a>
             </h3>
+            <ul class="tag-list" aria-label="Technologies used">
+              <li>Qwen2.5-0.5B</li>
+              <li>PyTorch</li>
+              <li>LoRA</li>
+              <li>SQLite</li>
+            </ul>
             <p class="item-desc">
-              Attention-only LoRA fine-tuning (2.16M trainable parameters) raising SQL execution accuracy from 36.0% (54/150) to 82.7% (124/150) on validation, while the selected 600-step run reached 84.7% validation and 82.7% (248/300) held-out test accuracy. Includes schema-disjoint splitting, answer masking, and a read-only SQLite evaluator.
+              Attention-only LoRA fine-tuning (2.16M trainable parameters) on Qwen2.5-0.5B: the initial 300-step run (<code>lora_main</code>) raised validation SQL execution accuracy from 36.0% (54/150) to 82.7% (124/150), and the selected 600-step run (<code>attn_r16_600</code>) reached 84.7% (127/150) validation and 82.7% (248/300) held-out test accuracy. Includes schema-disjoint splitting, answer masking, and a read-only SQLite evaluator.
             </p>
             <div class="item-links">
-              <a href="https://github.com/amirqeysarbeigi/text-to-sql-lora" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a>
+              <a href="https://github.com/amirqeysarbeigi/text-to-sql-lora" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow-ext" aria-hidden="true">&#8599;</span></a>
             </div>
           </article>
 
           <article class="project">
-            <p class="item-meta">Python &middot; NumPy &middot; scikit-learn</p>
             <h3>
               <a href="https://github.com/amirqeysarbeigi/vehicle-price-regression" target="_blank" rel="noopener noreferrer">
                 Vehicle Price Regression &amp; Grouped Validation
               </a>
             </h3>
+            <ul class="tag-list" aria-label="Technologies used">
+              <li>Python</li>
+              <li>NumPy</li>
+              <li>scikit-learn</li>
+            </ul>
             <p class="item-desc">
               Custom OLS, Ridge, and accelerated proximal Lasso regressors implemented from scratch on 3,949 deduplicated cash-sale listings (filtered from 56,402 records), evaluated with profile-grouped cross-validation and a 782-row grouped holdout to eliminate duplicate-listing leakage.
             </p>
             <div class="item-links">
-              <a href="https://github.com/amirqeysarbeigi/vehicle-price-regression" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a>
+              <a href="https://github.com/amirqeysarbeigi/vehicle-price-regression" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow-ext" aria-hidden="true">&#8599;</span></a>
             </div>
           </article>
 
           <article class="project">
-            <p class="item-meta">PyTorch &middot; scikit-learn &middot; NumPy</p>
             <h3>
               <a href="https://github.com/amirqeysarbeigi/ml-foundations" target="_blank" rel="noopener noreferrer">
                 ML Foundations &mdash; Estimation, Trees &amp; Regularization
               </a>
             </h3>
+            <ul class="tag-list" aria-label="Technologies used">
+              <li>PyTorch</li>
+              <li>scikit-learn</li>
+              <li>NumPy</li>
+            </ul>
             <p class="item-desc">
               Modular suite covering vectorized MLE/MAP grid inference, stabilized logistic regression with leakage-free vocabulary splits, 30-split tree/bagging/random-forest variance comparisons, and PyTorch MNIST regularization ablations (96.74% test accuracy with BatchNorm).
             </p>
             <div class="item-links">
-              <a href="https://github.com/amirqeysarbeigi/ml-foundations" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a>
+              <a href="https://github.com/amirqeysarbeigi/ml-foundations" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow-ext" aria-hidden="true">&#8599;</span></a>
             </div>
           </article>
 
           <article class="project">
-            <p class="item-meta">Python &middot; Flask &middot; SQLite &middot; Google Calendar API</p>
             <h3>
               <a href="https://github.com/amirqeysarbeigi/life-dashboard" target="_blank" rel="noopener noreferrer">
                 Life Dashboard &mdash; Personal Study Analytics
               </a>
             </h3>
+            <ul class="tag-list" aria-label="Technologies used">
+              <li>Python</li>
+              <li>Flask</li>
+              <li>SQLite</li>
+              <li>Google Calendar API</li>
+            </ul>
             <p class="item-desc">
               Local-first analytics dashboard combining Google Calendar events and Things 3 tasks to track progress toward 10,000 hours of AI study, applying weekday-adjusted rank correlations to examine same-day and next-day relationships between sleep, exercise, and deep work.
             </p>
             <div class="item-links">
-              <a href="https://github.com/amirqeysarbeigi/life-dashboard" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a>
+              <a href="https://github.com/amirqeysarbeigi/life-dashboard" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow-ext" aria-hidden="true">&#8599;</span></a>
             </div>
           </article>
         </div>
@@ -299,7 +344,7 @@
             <p class="record-org">Sharif University of Technology &middot; RIML Lab (Prof. Mohammad Hossein Rohban)</p>
             <ul class="record-bullets">
               <li>Co-authored <em>AbductionBench</em> (arXiv:2611.10705), co-developing the evaluation suite, task taxonomy, and reasoning-trace experiments across 8 LLMs, 27 datasets, and 10 domains.</li>
-              <li>Co-authored <em>Debate as Reward</em> (arXiv:2604.16723), a multi-agent RL post-training reward system for scientific idea generation.</li>
+              <li>Co-authored <em>Debate as Reward</em> (arXiv:2604.16723), working on the SFT + RL post-training paradigm, diagnosing reward-hacking patterns in training logs, and helping design the multi-agent reward function.</li>
               <li>Building <em>OpenProblem</em>, a multi-agent pipeline extracting and verifying proof techniques from research papers, alongside thesis work on cost&ndash;reliability trade-offs in long-horizon agents.</li>
             </ul>
           </article>
@@ -311,9 +356,9 @@
             </div>
             <p class="record-org">Satpay &middot; Tehran, Iran</p>
             <ul class="record-bullets">
-              <li>Independently built and delivered a production KYC identity verification service matching customer selfies to national ID photos during banking sign-up.</li>
+              <li>Independently built and delivered the code and model for a banking app&rsquo;s KYC identity verification service matching customer selfies to national ID photos during sign-up.</li>
               <li>Fine-tuned face detection and recognition models on 500 ID&ndash;selfie pairs using TensorFlow and OpenCV, served via a FastAPI endpoint with Python multiprocessing and MongoDB logging.</li>
-              <li>Prototyped an LLM tool for HR to surface bottlenecks in software development workflows, and wrote SQL queries, stored procedures, and Excel operational reports.</li>
+              <li>Prototyped an LLM tool for HR to surface bottlenecks in software development workflows, and wrote SQL queries and stored procedures for operational reporting.</li>
             </ul>
           </article>
         </div>
@@ -344,7 +389,7 @@
               <h3>B.Sc. in Computer Engineering &mdash; Software Engineering</h3>
               <p class="date">Sep 2020 &ndash; Jun 2025</p>
             </div>
-            <p class="record-org">Imam Khomeini International University &middot; Qazvin, Iran</p>
+            <p class="record-org">Imam Khomeini International University &middot; Qazvin,&nbsp;Iran</p>
             <div class="record-notes">
               <p>GPA 18.2 / 20 &middot; Ranked 2nd in cohort.</p>
             </div>
@@ -373,14 +418,37 @@
               <span class="honor-detail"> &mdash; Imam Khomeini International University (GPA 18.2/20).</span>
             </div>
           </li>
-          <li class="honor-item">
-            <span class="honor-year">&mdash;</span>
-            <div>
-              <span class="honor-title">4th Place Individually, Computeronic VIP Cup</span>
-              <span class="honor-detail"> &mdash; Computer Vision Competition &middot; First-Phase Qualifier, National Computer Olympiad.</span>
-            </div>
-          </li>
         </ul>
+
+        <p class="honors-note">
+          Also: <strong>4th Place Individually</strong>, Computeronic VIP Cup (Computer Vision Competition) &middot; <strong>First&#8209;Phase Qualifier</strong>, Iran National Computer Olympiad.
+        </p>
+
+        <div class="skills-block">
+          <p class="subhead">Technical skills</p>
+          <div class="skills-grid">
+            <div class="skill-row">
+              <span class="skill-label">Programming</span>
+              <span class="skill-value">Python, SQL, C++, R, NumPy, pandas, SciPy</span>
+            </div>
+            <div class="skill-row">
+              <span class="skill-label">Machine learning</span>
+              <span class="skill-value">PyTorch, TensorFlow, scikit-learn, XGBoost, OpenCV</span>
+            </div>
+            <div class="skill-row">
+              <span class="skill-label">Language models</span>
+              <span class="skill-value">LoRA fine-tuning, RAG, RL post-training, model evaluation, multi-agent systems</span>
+            </div>
+            <div class="skill-row">
+              <span class="skill-label">Statistics &amp; data</span>
+              <span class="skill-value">Experimental design, A/B testing, regression, uncertainty quantification, stochastic processes</span>
+            </div>
+            <div class="skill-row">
+              <span class="skill-label">Engineering</span>
+              <span class="skill-value">FastAPI, REST APIs, MongoDB, SQLite, Python multiprocessing, Git</span>
+            </div>
+          </div>
+        </div>
 
         <details class="disclosure">
           <summary>
@@ -426,39 +494,6 @@
             </ul>
           </div>
         </details>
-
-        <details class="disclosure">
-          <summary>
-            <span class="summary-label">
-              Technical skills
-              <span class="summary-hint">Languages, ML frameworks, LLM tooling &amp; backend</span>
-            </span>
-          </summary>
-          <div class="disclosure-body">
-            <div class="skills-grid">
-              <div class="skill-row">
-                <span class="skill-label">Programming</span>
-                <span class="skill-value">Python, SQL, C++, R, NumPy, pandas, SciPy</span>
-              </div>
-              <div class="skill-row">
-                <span class="skill-label">Machine learning</span>
-                <span class="skill-value">PyTorch, TensorFlow, scikit-learn, XGBoost, OpenCV</span>
-              </div>
-              <div class="skill-row">
-                <span class="skill-label">Language models</span>
-                <span class="skill-value">LoRA fine-tuning, RAG, RL post-training, model evaluation, multi-agent systems</span>
-              </div>
-              <div class="skill-row">
-                <span class="skill-label">Statistics &amp; data</span>
-                <span class="skill-value">Experimental design, A/B testing, regression, uncertainty quantification, stochastic processes</span>
-              </div>
-              <div class="skill-row">
-                <span class="skill-label">Engineering</span>
-                <span class="skill-value">FastAPI, REST APIs, MongoDB, SQLite, Python multiprocessing, Git</span>
-              </div>
-            </div>
-          </div>
-        </details>
       </div>
     </section>
 
@@ -485,31 +520,36 @@
             </span>
           </summary>
           <div class="disclosure-body">
-            <ul class="hairline-list">
+            <ul class="hairline-list hairline-list--stacked">
               <li>
                 <span class="hairline-title">Multi-Agent Reinforcement Learning &mdash; Teaching Assistant</span>
                 <span class="hairline-meta">Sharif University of Technology &middot; Fall 2026</span>
                 <span class="hairline-desc">Weekly discussion sections, reading guides, and MARL-LLM project mentoring.</span>
               </li>
               <li>
-                <span class="hairline-title">Programming Fundamentals &mdash; Chief Teaching Assistant</span>
-                <span class="hairline-meta">Imam Khomeini International University</span>
-                <span class="hairline-desc">Led a 9-person TA team, designed course support systems and assignments, and ran hands-on workshops for 64 students.</span>
-              </li>
-              <li>
                 <span class="hairline-title">Systems Analysis and Design &mdash; Chief Teaching Assistant</span>
-                <span class="hairline-meta">Imam Khomeini International University</span>
+                <span class="hairline-meta">Imam Khomeini International University &middot; Spring 2024</span>
                 <span class="hairline-desc">Coordinated 6 TAs, collaborated with the instructor on course milestones, and advised student teams across requirement analysis and system design phases.</span>
               </li>
               <li>
-                <span class="hairline-title">Machine Learning &mdash; Teaching Assistant</span>
-                <span class="hairline-meta">Imam Khomeini International University</span>
-                <span class="hairline-desc">Developed instructional materials, taught practical Python ML workflows, and graded assignments.</span>
+                <span class="hairline-title">Computer Workshop &mdash; Teaching Assistant</span>
+                <span class="hairline-meta">Imam Khomeini International University &middot; Spring 2024</span>
+                <span class="hairline-desc">Assisted students with practical lab exercises, coursework, and evaluation.</span>
               </li>
               <li>
-                <span class="hairline-title">Python Programming &amp; Computer Workshop &mdash; Teaching Assistant</span>
-                <span class="hairline-meta">Imam Khomeini International University</span>
-                <span class="hairline-desc">Assisted engineering students with Python programming exercises, labs, and exam preparation.</span>
+                <span class="hairline-title">Programming Fundamentals &mdash; Chief Teaching Assistant</span>
+                <span class="hairline-meta">Imam Khomeini International University &middot; Fall 2022 &amp; Fall 2023</span>
+                <span class="hairline-desc">Led a 9-person TA team, designed course support systems and assignments, and ran hands-on workshops for 64 students.</span>
+              </li>
+              <li>
+                <span class="hairline-title">Python Programming &mdash; Teaching Assistant</span>
+                <span class="hairline-meta">Imam Khomeini International University &middot; Spring 2022</span>
+                <span class="hairline-desc">Assisted mechanical engineering students with Python programming exercises, labs, and exam preparation.</span>
+              </li>
+              <li>
+                <span class="hairline-title">Machine Learning &mdash; Teaching Assistant</span>
+                <span class="hairline-meta">Imam Khomeini International University &middot; Fall 2021</span>
+                <span class="hairline-desc">Developed instructional materials, taught practical Python ML workflows, and graded assignments.</span>
               </li>
             </ul>
           </div>
@@ -523,7 +563,11 @@
         <h2 id="contact-heading">Get in touch</h2>
       </div>
       <div class="section-content">
-        <a class="contact-email" href="mailto:amir.gheysarbeygi@gmail.com">amir.gheysarbeygi@gmail.com <span aria-hidden="true">&#8599;</span></a>
+        <div class="contact-email-row">
+          <a class="contact-email" href="mailto:amir.gheysarbeygi@gmail.com">amir.gheysarbeygi@gmail.com <span aria-hidden="true">&#8599;</span></a>
+          <button class="btn-copy" type="button" data-copy-email="amir.gheysarbeygi@gmail.com" aria-label="Copy email address">Copy email</button>
+          <span class="visually-hidden" aria-live="polite" data-copy-status></span>
+        </div>
         <p class="contact-location">Sharif University of Technology &middot; Tehran, Iran</p>
         <ul class="contact-links" aria-label="Links">
           <li><a href="https://github.com/amirqeysarbeigi" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a></li>
@@ -539,7 +583,7 @@
       <span>&copy; 2026 Amirhossein Qeysarbeigi</span>
       <span>Updated December 2026</span>
     </div>
-    <a class="footer-top" href="#about">Back to top <span aria-hidden="true">&#8593;</span></a>
+    <a class="footer-top" href="#about">Back to top &nbsp;<span aria-hidden="true">&#8593;</span></a>
   </footer>
 </body>
 </html>
