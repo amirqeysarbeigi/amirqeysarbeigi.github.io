@@ -1,56 +1,309 @@
-/* Progressive enhancements: copy email button & deterministic scroll-spy */
+/* Progressive enhancements: copy email, BibTeX copy, live Tehran time,
+   command palette (⌘K / Ctrl+K), spotlight hover, scroll-spy & reveal fallback */
 
 (() => {
+  const EMAIL = "amir.gheysarbeygi@gmail.com";
+
+  const BIBTEX = {
+    abductionbench: `@misc{salimi2026abductionbench,
+  title={AbductionBench: Benchmarking Abductive Reasoning in Large Language Models},
+  author={Moein Salimi and Amir Qeysarbeigi and Babak Hosseini Mohtasham and Faraz Doagoye Tehrani and Mahdi Naieni and Hanieh Sartipi and Ali Nouri and Amin Aghakasiri and Reyhane Khayatzade Mahani and Mahdi Jafari Siavoshani and Mohammad Hossein Rohban},
+  year={2026},
+  eprint={2611.10705},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2611.10705}
+}`,
+    debate: `@misc{salimi2026debateasreward,
+  title={Debate as Reward: A Multi-Agent Reward System for Scientific Ideation via RL Post-Training},
+  author={Moein Salimi and Babak Hosseini Mohtasham and Amin Aghakasiri and Mahdi Naieni and Amir Hossein Qeysarbeigi and Mohammad Masih Shalchian Nazer and Zahra Azar and Mahdi Jafari Siavoshani and Mohammad Hossein Rohban},
+  year={2026},
+  eprint={2604.16723},
+  archivePrefix={arXiv},
+  primaryClass={cs.AI},
+  url={https://arxiv.org/abs/2604.16723}
+}`,
+  };
+
+  // Clipboard helper with legacy fallback
+  const fallbackCopy = (text) => {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      return document.execCommand("copy");
+    } catch {
+      return false;
+    } finally {
+      textarea.remove();
+    }
+  };
+
+  const copyText = async (text) => {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {
+      // Fall through to legacy fallback.
+    }
+    return fallbackCopy(text);
+  };
+
+  // Toast feedback
+  const toastEl = document.querySelector("[data-toast]");
+  let toastTimer;
+  const showToast = (msg) => {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => {
+      toastEl.hidden = true;
+    }, 2200);
+  };
+
+  // Copy email button
   const copyBtn = document.querySelector("[data-copy-email]");
   const statusEl = document.querySelector("[data-copy-status]");
-
   if (copyBtn) {
-    const email = copyBtn.getAttribute("data-copy-email");
+    const email = copyBtn.getAttribute("data-copy-email") || EMAIL;
     const defaultLabel = copyBtn.textContent.trim();
     let resetTimer;
-
-    const showFeedback = (message) => {
-      copyBtn.textContent = message;
+    copyBtn.addEventListener("click", async () => {
+      const ok = await copyText(email);
+      const msg = ok ? "Copied" : "Copy failed";
+      copyBtn.textContent = msg;
       copyBtn.setAttribute("data-copied", "true");
-      if (statusEl) statusEl.textContent = message;
+      if (statusEl) statusEl.textContent = msg;
       window.clearTimeout(resetTimer);
       resetTimer = window.setTimeout(() => {
         copyBtn.textContent = defaultLabel;
         copyBtn.removeAttribute("data-copied");
         if (statusEl) statusEl.textContent = "";
       }, 2200);
-    };
-
-    const fallbackCopy = (text) => {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.setAttribute("readonly", "");
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        return document.execCommand("copy");
-      } catch {
-        return false;
-      } finally {
-        textarea.remove();
-      }
-    };
-
-    copyBtn.addEventListener("click", async () => {
-      if (!email) return;
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(email);
-          showFeedback("Copied");
-          return;
-        }
-      } catch {
-        // Fall through to legacy copy fallback.
-      }
-      showFeedback(fallbackCopy(email) ? "Copied" : "Copy failed");
     });
+  }
+
+  // Copy BibTeX buttons
+  for (const btn of document.querySelectorAll("[data-copy-bibtex]")) {
+    const key = btn.getAttribute("data-copy-bibtex");
+    const defaultLabel = btn.textContent.trim();
+    let resetTimer;
+    btn.addEventListener("click", async () => {
+      const entry = BIBTEX[key];
+      if (!entry) return;
+      const ok = await copyText(entry);
+      btn.textContent = ok ? "Copied BibTeX" : "Copy failed";
+      btn.setAttribute("data-copied", "true");
+      showToast(ok ? "BibTeX copied to clipboard" : "Could not copy BibTeX");
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        btn.textContent = defaultLabel;
+        btn.removeAttribute("data-copied");
+      }, 2200);
+    });
+  }
+
+  // Live Tehran local clock in hero status pill
+  const clockEl = document.querySelector("[data-tehran-time]");
+  if (clockEl && typeof Intl !== "undefined" && Intl.DateTimeFormat) {
+    const formatter = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Tehran",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    });
+    const updateClock = () => {
+      clockEl.textContent = `Tehran \u00B7 ${formatter.format(new Date())}`;
+    };
+    updateClock();
+    window.setInterval(updateClock, 30000);
+  }
+
+  // Platform-aware shortcut badge (⌘K vs Ctrl K)
+  const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || "");
+  if (!isMac) {
+    for (const el of document.querySelectorAll("[data-cmdk-label]")) {
+      el.textContent = "Ctrl K";
+    }
+  }
+
+  // Command palette (<dialog closedby="any">)
+  const dialog = document.getElementById("cmdk-dialog");
+  const input = document.getElementById("cmdk-input");
+  const list = document.getElementById("cmdk-list");
+  const openBtn = document.querySelector("[data-open-cmdk]");
+  const closeBtn = document.querySelector("[data-close-cmdk]");
+
+  const commands = [
+    { group: "Sections", label: "Research & publications", hint: "#research", action: () => { location.hash = "#research"; } },
+    { group: "Sections", label: "Selected engineering", hint: "#projects", action: () => { location.hash = "#projects"; } },
+    { group: "Sections", label: "Experience", hint: "#experience", action: () => { location.hash = "#experience"; } },
+    { group: "Sections", label: "Education, honors & skills", hint: "#background", action: () => { location.hash = "#background"; } },
+    { group: "Sections", label: "Teaching & leadership", hint: "#teaching", action: () => { location.hash = "#teaching"; } },
+    { group: "Sections", label: "Contact", hint: "#contact", action: () => { location.hash = "#contact"; } },
+
+    { group: "Papers", label: "AbductionBench (arXiv)", hint: "2611.10705", url: "https://arxiv.org/abs/2611.10705" },
+    { group: "Papers", label: "Copy AbductionBench BibTeX", hint: "Copy", action: async () => { await copyText(BIBTEX.abductionbench); showToast("AbductionBench BibTeX copied"); } },
+    { group: "Papers", label: "Debate as Reward (arXiv)", hint: "2604.16723", url: "https://arxiv.org/abs/2604.16723" },
+    { group: "Papers", label: "Copy Debate as Reward BibTeX", hint: "Copy", action: async () => { await copyText(BIBTEX.debate); showToast("Debate as Reward BibTeX copied"); } },
+
+    { group: "Repositories", label: "Paper AI", hint: "GitHub", url: "https://github.com/amirqeysarbeigi/paper-ai" },
+    { group: "Repositories", label: "Text-to-SQL LoRA", hint: "GitHub", url: "https://github.com/amirqeysarbeigi/text-to-sql-lora" },
+    { group: "Repositories", label: "Vehicle Price Regression", hint: "GitHub", url: "https://github.com/amirqeysarbeigi/vehicle-price-regression" },
+    { group: "Repositories", label: "ML Foundations", hint: "GitHub", url: "https://github.com/amirqeysarbeigi/ml-foundations" },
+    { group: "Repositories", label: "Life Dashboard", hint: "GitHub", url: "https://github.com/amirqeysarbeigi/life-dashboard" },
+    { group: "Repositories", label: "Neural Network from Scratch", hint: "GitHub", url: "https://github.com/amirqeysarbeigi/neural-net-from-scratch" },
+    { group: "Repositories", label: "Hierarchical VQ-VAE", hint: "GitHub", url: "https://github.com/amirqeysarbeigi/generative-models" },
+
+    { group: "Actions", label: "Open CV (PDF)", hint: "1 page", url: "resume/cv.pdf" },
+    { group: "Actions", label: "Copy email address", hint: EMAIL, action: async () => { await copyText(EMAIL); showToast("Email copied to clipboard"); } },
+    { group: "Actions", label: "GitHub profile", hint: "@amirqeysarbeigi", url: "https://github.com/amirqeysarbeigi" },
+    { group: "Actions", label: "LinkedIn profile", hint: "in/amir-qeysarbeigi", url: "https://linkedin.com/in/amir-qeysarbeigi" },
+  ];
+
+  if (dialog && input && list) {
+    let filtered = commands;
+    let activeIndex = 0;
+
+    const runCommand = (cmd) => {
+      if (!cmd) return;
+      dialog.close();
+      if (cmd.url) {
+        window.open(cmd.url, "_blank", "noopener,noreferrer");
+      } else if (cmd.action) {
+        cmd.action();
+      }
+    };
+
+    const updateSelection = () => {
+      const buttons = list.querySelectorAll(".cmdk-item");
+      buttons.forEach((btn, idx) => {
+        btn.setAttribute("aria-selected", idx === activeIndex ? "true" : "false");
+        if (idx === activeIndex) {
+          btn.scrollIntoView({ block: "nearest" });
+        }
+      });
+    };
+
+    const renderList = (query = "") => {
+      const q = query.trim().toLowerCase();
+      filtered = q
+        ? commands.filter((c) =>
+            `${c.group} ${c.label} ${c.hint}`.toLowerCase().includes(q)
+          )
+        : commands;
+      activeIndex = 0;
+      list.innerHTML = "";
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "cmdk-empty";
+        empty.textContent = "No matching commands";
+        list.appendChild(empty);
+        return;
+      }
+
+      let lastGroup = "";
+      filtered.forEach((cmd, idx) => {
+        if (cmd.group !== lastGroup) {
+          lastGroup = cmd.group;
+          const header = document.createElement("li");
+          header.className = "cmdk-group";
+          header.setAttribute("role", "presentation");
+          header.textContent = lastGroup;
+          list.appendChild(header);
+        }
+
+        const li = document.createElement("li");
+        li.setAttribute("role", "none");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cmdk-item";
+        btn.setAttribute("role", "option");
+        btn.setAttribute("aria-selected", idx === activeIndex ? "true" : "false");
+
+        const label = document.createElement("span");
+        label.textContent = cmd.label;
+        const hint = document.createElement("span");
+        hint.className = "cmdk-item-hint";
+        hint.textContent = cmd.hint;
+
+        btn.append(label, hint);
+        btn.addEventListener("pointerenter", () => {
+          activeIndex = idx;
+          updateSelection();
+        });
+        btn.addEventListener("click", () => runCommand(cmd));
+        li.appendChild(btn);
+        list.appendChild(li);
+      });
+    };
+
+    const openPalette = () => {
+      renderList("");
+      input.value = "";
+      if (!dialog.open) dialog.showModal();
+      input.focus();
+    };
+
+    openBtn?.addEventListener("click", openPalette);
+    closeBtn?.addEventListener("click", () => dialog.close());
+
+    input.addEventListener("input", () => renderList(input.value));
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        if (filtered.length > 0) {
+          activeIndex = (activeIndex + 1) % filtered.length;
+          updateSelection();
+        }
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        if (filtered.length > 0) {
+          activeIndex = (activeIndex - 1 + filtered.length) % filtered.length;
+          updateSelection();
+        }
+      } else if (event.key === "Enter" && filtered.length > 0) {
+        event.preventDefault();
+        runCommand(filtered[activeIndex]);
+      } else if (event.key === "Escape") {
+        event.preventDefault();
+        dialog.close();
+      }
+    });
+
+    // Global ⌘K / Ctrl+K shortcut & Escape safety close
+    document.addEventListener("keydown", (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (dialog.open) dialog.close();
+        else openPalette();
+      } else if (event.key === "Escape" && dialog.open) {
+        event.preventDefault();
+        dialog.close();
+      }
+    });
+
+    // Fallback light-dismiss for browsers without <dialog closedby="any"> (e.g., Safari)
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      dialog.addEventListener("click", (event) => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        const inside =
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width;
+        if (!inside) dialog.close();
+      });
+    }
   }
 
   // Deterministic active-section scroll-spy for sticky navigation

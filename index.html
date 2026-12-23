@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#15191c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
   <title>Amirhossein Qeysarbeigi | Machine Learning Engineer &amp; AI Researcher</title>
   <meta name="description" content="Amirhossein Qeysarbeigi — Machine Learning Engineer and M.Sc. student at Sharif University of Technology researching language model evaluation, reasoning, and reliable agents.">
   <link rel="canonical" href="https://amirqeysarbeigi.github.io/">
@@ -19,6 +19,9 @@
   <meta name="twitter:title" content="Amirhossein Qeysarbeigi">
   <meta name="twitter:description" content="Machine Learning Engineer &amp; M.Sc. student at Sharif University of Technology.">
   <meta name="twitter:image" content="https://amirqeysarbeigi.github.io/assets/amir.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
   <script type="application/ld+json">
@@ -61,6 +64,7 @@
   </script>
 </head>
 <body>
+  <div class="paper-grain" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header">
@@ -74,6 +78,11 @@
           <li><a href="#background">Background</a></li>
           <li><a href="#teaching">Teaching</a></li>
           <li><a href="#contact">Contact</a></li>
+          <li>
+            <button class="nav-cmdk" type="button" data-open-cmdk aria-label="Open quick navigation menu" aria-haspopup="dialog">
+              <span aria-hidden="true" data-cmdk-label>&#8984;K</span>
+            </button>
+          </li>
           <li><a class="nav-cv" href="resume/cv.pdf" target="_blank" rel="noopener noreferrer">CV <span class="arrow-ext" aria-hidden="true">&#8599;</span></a></li>
         </ul>
       </nav>
@@ -85,9 +94,15 @@
     <section id="about" class="intro" aria-labelledby="intro-heading">
       <div class="hero-mesh" aria-hidden="true"></div>
       <div class="intro-copy">
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>RIML Lab &middot; Sharif</span>
+          <span class="status-sep" aria-hidden="true">&middot;</span>
+          <span data-tehran-time>Tehran, IR</span>
+        </div>
         <p class="eyebrow">Machine learning &amp; language model evaluation</p>
         <h1 id="intro-heading">Amirhossein Qeysarbeigi</h1>
-        <p class="intro-role">Machine Learning Engineer &middot; M.Sc. student at Sharif University of Technology</p>
+        <p class="intro-role">Machine Learning Engineer &middot; <em>M.Sc. student at Sharif University of Technology</em></p>
 
         <div class="intro-bio">
           <p>
@@ -148,9 +163,16 @@
               Unified abductive reasoning benchmark spanning 27 datasets and 10 domains evaluating 8 language models from 4 families across explanation, hypothesis revision, and observable reasoning traces. Co-developed the evaluation codebase, task taxonomy, and cross-run reasoning comparisons.
             </p>
             <div class="item-links">
-              <a href="https://arxiv.org/abs/2611.10705" target="_blank" rel="noopener noreferrer">arXiv:2611.10705 <span aria-hidden="true">&#8599;</span></a>
-              <a href="https://arxiv.org/pdf/2611.10705" target="_blank" rel="noopener noreferrer">PDF <span aria-hidden="true">&#8599;</span></a>
+              <a href="https://arxiv.org/abs/2611.10705" target="_blank" rel="noopener noreferrer">arXiv:2611.10705 <span class="arrow-ext" aria-hidden="true">&#8599;</span></a>
+              <a href="https://arxiv.org/pdf/2611.10705" target="_blank" rel="noopener noreferrer">PDF <span class="arrow-ext" aria-hidden="true">&#8599;</span></a>
+              <button class="btn-inline" type="button" data-copy-bibtex="abductionbench">Copy BibTeX</button>
             </div>
+            <details class="abstract-disclosure">
+              <summary>Abstract</summary>
+              <p class="abstract-text">
+                Abductive reasoning is the inference of plausible explanations for observed evidence. Evaluating this capability requires more than a single task: a system may need to generate an explanation, discriminate among competing hypotheses, revise its hypotheses as evidence arrives, or decide what evidence to seek next. Yet these capabilities are typically evaluated through isolated benchmarks with different task formulations and scoring procedures, so claims that a model is &ldquo;good at abduction&rdquo; may reflect only a narrow aspect of this capability. We introduce AbductionBench, a unified framework whose taxonomy characterizes abductive tasks. We instantiate this framework on 27 datasets spanning ten domains and evaluate eight LLMs from four model families evaluated on single-choice selection tasks. Beyond harmonizing heterogeneous tasks, AbductionBench separates final-answer evaluation from analysis of the observable reasoning traces and interaction histories produced alongside those answers. We analyze written traces as observable model outputs rather than faithful representations of internal computation, characterizing evidence use, hypothesis comparison, uncertainty, contradiction handling, and answer commitment.
+              </p>
+            </details>
           </article>
 
           <article class="publication">
@@ -167,9 +189,16 @@
               Multi-agent judge reward decoupling methodological validation from implementation details, optimized with an unbiased GRPO formulation on problem&ndash;solution pairs from ICLR 2024 and NeurIPS 2025 to curb reward hacking in scientific idea generation. Primarily worked on the SFT + RL post-training paradigm: analyzed training logs to identify reward-hacking patterns and helped design the multi-agent reward formulation to stabilize learning signal transfer.
             </p>
             <div class="item-links">
-              <a href="https://arxiv.org/abs/2604.16723" target="_blank" rel="noopener noreferrer">arXiv:2604.16723 <span aria-hidden="true">&#8599;</span></a>
-              <a href="https://arxiv.org/pdf/2604.16723" target="_blank" rel="noopener noreferrer">PDF <span aria-hidden="true">&#8599;</span></a>
+              <a href="https://arxiv.org/abs/2604.16723" target="_blank" rel="noopener noreferrer">arXiv:2604.16723 <span class="arrow-ext" aria-hidden="true">&#8599;</span></a>
+              <a href="https://arxiv.org/pdf/2604.16723" target="_blank" rel="noopener noreferrer">PDF <span class="arrow-ext" aria-hidden="true">&#8599;</span></a>
+              <button class="btn-inline" type="button" data-copy-bibtex="debate">Copy BibTeX</button>
             </div>
+            <details class="abstract-disclosure">
+              <summary>Abstract</summary>
+              <p class="abstract-text">
+                Large Language Models (LLMs) have demonstrated potential in automating scientific ideation, yet current approaches relying on iterative prompting or complex multi-agent architectures often suffer from hallucination or computational inefficiency. A critical bottleneck in applying Reinforcement Learning (RL) to this open-ended domain is reward hacking&mdash;where models exploit imperfect evaluation proxies to maximize scores without producing genuine scientific innovation. To address these limitations, we propose an RL framework explicitly tailored for high-quality scientific idea generation. We propose the first multi-agent reward function designed to serve as a judge, decoupling methodological validation from implementation details while providing strict binary rewards that are robust to reward hacking. To effectively optimize against this sparse signal, we utilize an unbiased variant of Group Relative Policy Optimization to mitigate artificial length bias. We ground our training in a curated dataset of problem-solution pairs extracted from ICLR 2024 and NeurIPS 2025 proceedings. Experiments demonstrate that our framework significantly outperforms state-of-the-art baselines across expert-evaluated metrics of novelty, feasibility, and effectiveness.
+              </p>
+            </details>
           </article>
         </div>
       </div>
@@ -564,8 +593,25 @@
     <div class="footer-meta">
       <span>&copy; 2026 Amirhossein Qeysarbeigi</span>
       <span>Updated December 2026</span>
+      <span class="footer-hint">Press <kbd data-cmdk-label>&#8984;K</kbd> to jump</span>
     </div>
     <a class="footer-top" href="#about">Back to top &nbsp;<span aria-hidden="true">&#8593;</span></a>
   </footer>
+
+  <dialog id="cmdk-dialog" class="cmdk" closedby="any" aria-labelledby="cmdk-title">
+    <div class="cmdk-header">
+      <label id="cmdk-title" class="visually-hidden" for="cmdk-input">Quick jump and actions</label>
+      <input id="cmdk-input" class="cmdk-input" type="search" placeholder="Jump to a section, paper, repo, or action&hellip;" autocomplete="off" spellcheck="false">
+      <button class="cmdk-close" type="button" data-close-cmdk aria-label="Close quick menu">Esc</button>
+    </div>
+    <ul id="cmdk-list" class="cmdk-list" role="listbox" aria-label="Commands"></ul>
+    <div class="cmdk-footer" aria-hidden="true">
+      <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> Navigate</span>
+      <span><kbd>&#8629;</kbd> Select</span>
+      <span><kbd>Esc</kbd> Close</span>
+    </div>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
 </body>
 </html>
