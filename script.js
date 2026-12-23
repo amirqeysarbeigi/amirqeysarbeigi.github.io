@@ -116,4 +116,101 @@
     window.addEventListener("resize", onScroll, { passive: true });
     updateActive();
   }
+
+  // Respect reduced motion preference for JS-driven animations
+  const motionOk =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+
+  // Interactive cursor spotlight on research callout, publications, and projects
+  if (
+    motionOk &&
+    window.matchMedia &&
+    window.matchMedia("(hover: hover)").matches
+  ) {
+    const spotlightTargets = document.querySelectorAll(
+      ".callout, .publication, .project"
+    );
+    for (const card of spotlightTargets) {
+      card.addEventListener(
+        "pointermove",
+        (event) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--spot-x", `${event.clientX - rect.left}px`);
+          card.style.setProperty("--spot-y", `${event.clientY - rect.top}px`);
+        },
+        { passive: true }
+      );
+    }
+  }
+
+  // Smooth number count-up for hero highlights strip
+  const counters = Array.from(document.querySelectorAll("[data-count-to]"));
+  if (motionOk && counters.length > 0 && "IntersectionObserver" in window) {
+    const animateCounter = (el) => {
+      const target = Number(el.getAttribute("data-count-to"));
+      const suffix = el.getAttribute("data-count-suffix") || "";
+      if (!Number.isFinite(target)) return;
+      const duration = 680;
+      const start = performance.now();
+
+      const step = (now) => {
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = Math.round(eased * target);
+        el.textContent = `${value}${suffix}`;
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          el.textContent = `${target}${suffix}`;
+        }
+      };
+
+      window.requestAnimationFrame(step);
+    };
+
+    const strip = document.querySelector(".highlights");
+    if (strip) {
+      const counterObserver = new IntersectionObserver(
+        (entries, obs) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              for (const el of counters) animateCounter(el);
+              obs.disconnect();
+              break;
+            }
+          }
+        },
+        { threshold: 0.3 }
+      );
+      counterObserver.observe(strip);
+    }
+  }
+
+  // Fallback section scroll-reveal when native view() timelines are unsupported
+  const supportsViewTimeline =
+    window.CSS &&
+    CSS.supports &&
+    CSS.supports("(animation-timeline: view()) and (animation-range: entry)");
+
+  if (motionOk && !supportsViewTimeline && "IntersectionObserver" in window) {
+    const rows = Array.from(document.querySelectorAll(".section-row"));
+    for (const row of rows) {
+      row.classList.add("reveal-ready");
+    }
+    const revealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.12 }
+    );
+    for (const row of rows) {
+      revealObserver.observe(row);
+    }
+  }
 })();

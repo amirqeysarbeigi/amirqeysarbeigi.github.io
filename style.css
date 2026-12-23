@@ -107,6 +107,7 @@
     font-family: var(--sans);
     font-size: 16px;
     line-height: 1.75;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -277,6 +278,23 @@
 
   .wordmark-dot {
     color: var(--accent);
+    display: inline-block;
+    transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: center 75%;
+  }
+
+  .wordmark:hover .wordmark-dot {
+    transform: scale(1.38);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wordmark-dot {
+      transition: none;
+    }
+
+    .wordmark:hover .wordmark-dot {
+      transform: none;
+    }
   }
 
   .site-nav ul {
@@ -330,11 +348,38 @@
 
   /* Hero / Intro */
   .intro {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 200px;
     gap: 2.5rem 5rem;
     align-items: start;
     padding-block: 84px 76px;
+  }
+
+  /* Subtle ambient dot-matrix backdrop behind hero (editorial latent-space motif) */
+  .hero-mesh {
+    position: absolute;
+    inset-block-start: -1rem;
+    inset-block-end: 0;
+    inset-inline: -2.5rem;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(color-mix(in srgb, var(--accent) 28%, transparent) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 68% 62% at 62% 38%, black 0%, rgba(0, 0, 0, 0.45) 48%, transparent 82%);
+    -webkit-mask-image: radial-gradient(ellipse 68% 62% at 62% 38%, black 0%, rgba(0, 0, 0, 0.45) 48%, transparent 82%);
+    opacity: 0.72;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes mesh-drift {
+      from { background-position: 0 0; }
+      to { background-position: 28px 28px; }
+    }
+
+    .hero-mesh {
+      animation: mesh-drift 18s linear infinite;
+    }
   }
 
   .intro-copy {
@@ -528,11 +573,39 @@
 
   /* Callout box (Current research focus) */
   .callout {
+    position: relative;
+    overflow: clip;
     background-color: var(--surface);
     border-inline-start: 2px solid var(--accent);
     padding: 1.2rem 1.4rem;
     border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     margin-block-end: 2.25rem;
+  }
+
+  /* Interactive cursor spotlight (desktop hover devices) */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .callout::after,
+    .publication::after,
+    .project::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      background: radial-gradient(
+        340px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+        color-mix(in srgb, var(--accent) 9%, transparent),
+        transparent 68%
+      );
+      transition: opacity 260ms ease;
+    }
+
+    .callout:hover::after,
+    .publication:hover::after,
+    .project:hover::after {
+      opacity: 1;
+    }
   }
 
   .callout-title {
@@ -633,6 +706,8 @@
   /* Subtle hover rail on publications and projects */
   .publication,
   .project {
+    position: relative;
+    overflow: clip;
     padding-block: 1.5rem;
     padding-inline-start: 0;
     border-block-start: 1px solid var(--border);
@@ -874,10 +949,37 @@
     font-family: var(--sans);
     font-weight: 600;
     color: var(--accent);
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: center;
   }
 
   .disclosure[open] summary::before {
     content: "−";
+    transform: rotate(180deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) {
+      .disclosure {
+        interpolate-size: allow-keywords;
+      }
+
+      .disclosure::details-content {
+        block-size: 0;
+        opacity: 0;
+        overflow: clip;
+        transition:
+          block-size 320ms cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 240ms ease,
+          content-visibility 320ms;
+        transition-behavior: allow-discrete;
+      }
+
+      .disclosure[open]::details-content {
+        block-size: auto;
+        opacity: 1;
+      }
+    }
   }
 
   .disclosure summary:hover {
@@ -1044,6 +1146,109 @@
     font-size: 0.9375rem;
   }
 
+  /* ==========================================================================
+     Motion System (Hero choreography & Scroll-linked section reveals)
+     ========================================================================== */
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes rise-in {
+      from {
+        opacity: 0;
+        translate: 0 16px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    @keyframes portrait-in {
+      from {
+        opacity: 0;
+        scale: 0.96;
+        translate: 0 12px;
+      }
+      to {
+        opacity: 1;
+        scale: 1;
+        translate: 0 0;
+      }
+    }
+
+    .intro-copy > .eyebrow {
+      animation: rise-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: 40ms;
+    }
+
+    .intro-copy > h1 {
+      animation: rise-in 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: 110ms;
+    }
+
+    .intro-copy > .intro-role {
+      animation: rise-in 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: 180ms;
+    }
+
+    .intro-copy > .intro-bio {
+      animation: rise-in 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: 250ms;
+    }
+
+    .intro-copy > .profile-links {
+      animation: rise-in 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: 320ms;
+    }
+
+    .intro-copy > .cv-actions {
+      animation: rise-in 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: 390ms;
+    }
+
+    .portrait {
+      animation: portrait-in 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: 160ms;
+    }
+
+    .highlights {
+      animation: rise-in 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: 440ms;
+    }
+
+    /* Native CSS scroll-driven section entry reveal */
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      @keyframes section-reveal {
+        from {
+          opacity: 0.15;
+          translate: 0 22px;
+        }
+        to {
+          opacity: 1;
+          translate: 0 0;
+        }
+      }
+
+      .section-row {
+        animation: section-reveal auto linear both;
+        animation-timeline: view(block);
+        animation-range: entry 0% cover 18%;
+      }
+    }
+
+    /* Fallback class driven by IntersectionObserver when view() is unsupported */
+    .section-row.reveal-ready {
+      opacity: 0;
+      translate: 0 22px;
+      transition:
+        opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+        translate 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .section-row.reveal-ready.is-visible {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
   /* Responsive Breakpoints */
   @media (max-width: 950px) {
     :root {
@@ -1131,6 +1336,11 @@
       gap: 0.75rem 1rem;
       padding-block-start: 1.35rem;
       margin-block-start: 0.25rem;
+    }
+
+    .hero-mesh {
+      inset-inline: 0;
+      opacity: 0.45;
     }
 
     .intro {
@@ -1248,6 +1458,7 @@
     }
 
     .skip-link,
+    .hero-mesh,
     .site-nav,
     .scroll-progress,
     .cv-actions,
