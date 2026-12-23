@@ -558,7 +558,7 @@
   .highlights {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem 2rem;
     padding-block-start: 2rem;
     margin-block-start: 0.75rem;
@@ -1051,8 +1051,8 @@
     }
 
     .highlights {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.1rem 1.75rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem 1.5rem;
     }
 
     .intro {
@@ -1127,8 +1127,8 @@
     }
 
     .highlights {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem 1.25rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem 1rem;
       padding-block-start: 1.35rem;
       margin-block-start: 0.25rem;
     }
