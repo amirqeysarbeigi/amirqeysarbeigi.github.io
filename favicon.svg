@@ -1,4 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#15191c"/>
-  <text x="11" y="43" font-family="Georgia, 'Times New Roman', serif" font-size="30" letter-spacing="-1.5" fill="#f1efea">AQ<tspan fill="#98c9bc">.</tspan></text>
+  <style>
+    rect { fill: #f6f5f1; }
+    text { fill: #171c1f; }
+    .dot { fill: #1f5c4e; }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #15191c; }
+      text { fill: #f1efea; }
+      .dot { fill: #98c9bc; }
+    }
+  </style>
+  <rect width="64" height="64" rx="12"/>
+  <text x="11" y="43" font-family="Georgia, 'Times New Roman', serif" font-size="30" letter-spacing="-1.5">AQ<tspan class="dot">.</tspan></text>
 </svg>

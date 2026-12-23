@@ -6,18 +6,76 @@
 
 @layer tokens {
   :root {
-    --background: #15191c;
-    --surface: #1c2327;
-    --heading: #f1efea;
-    --text: #d1d6d8;
-    --muted: #a2adb2;
-    --accent: #98c9bc;
-    --border: #343e43;
-    --button-bg: #1e2c29;
-    --button-bg-hover: #2b3b36;
-    --button-border: #536e65;
-    --selection-bg: #355c52;
-    --selection-fg: #ffffff;
+    color-scheme: light dark;
+
+    --background-light: #f6f5f1;
+    --surface-light: #ecebe5;
+    --heading-light: #171c1f;
+    --text-light: #2e373c;
+    --muted-light: #525f66;
+    --accent-light: #1f5c4e;
+    --border-light: #d4d7d4;
+    --button-bg-light: #e6efec;
+    --button-bg-hover-light: #d8e7e2;
+    --button-border-light: #6d9488;
+    --selection-bg-light: #c8e0d8;
+    --selection-fg-light: #13241f;
+
+    --background-dark: #15191c;
+    --surface-dark: #1c2327;
+    --heading-dark: #f1efea;
+    --text-dark: #d1d6d8;
+    --muted-dark: #a2adb2;
+    --accent-dark: #98c9bc;
+    --border-dark: #343e43;
+    --button-bg-dark: #1e2c29;
+    --button-bg-hover-dark: #2b3b36;
+    --button-border-dark: #536e65;
+    --selection-bg-dark: #355c52;
+    --selection-fg-dark: #ffffff;
+
+    --background: var(--background-light);
+    --surface: var(--surface-light);
+    --heading: var(--heading-light);
+    --text: var(--text-light);
+    --muted: var(--muted-light);
+    --accent: var(--accent-light);
+    --border: var(--border-light);
+    --button-bg: var(--button-bg-light);
+    --button-bg-hover: var(--button-bg-hover-light);
+    --button-border: var(--button-border-light);
+    --selection-bg: var(--selection-bg-light);
+    --selection-fg: var(--selection-fg-light);
+
+    @media (prefers-color-scheme: dark) {
+      --background: var(--background-dark);
+      --surface: var(--surface-dark);
+      --heading: var(--heading-dark);
+      --text: var(--text-dark);
+      --muted: var(--muted-dark);
+      --accent: var(--accent-dark);
+      --border: var(--border-dark);
+      --button-bg: var(--button-bg-dark);
+      --button-bg-hover: var(--button-bg-hover-dark);
+      --button-border: var(--button-border-dark);
+      --selection-bg: var(--selection-bg-dark);
+      --selection-fg: var(--selection-fg-dark);
+    }
+
+    @supports (color: light-dark(white, black)) {
+      --background: light-dark(var(--background-light), var(--background-dark));
+      --surface: light-dark(var(--surface-light), var(--surface-dark));
+      --heading: light-dark(var(--heading-light), var(--heading-dark));
+      --text: light-dark(var(--text-light), var(--text-dark));
+      --muted: light-dark(var(--muted-light), var(--muted-dark));
+      --accent: light-dark(var(--accent-light), var(--accent-dark));
+      --border: light-dark(var(--border-light), var(--border-dark));
+      --button-bg: light-dark(var(--button-bg-light), var(--button-bg-dark));
+      --button-bg-hover: light-dark(var(--button-bg-hover-light), var(--button-bg-hover-dark));
+      --button-border: light-dark(var(--button-border-light), var(--button-border-dark));
+      --selection-bg: light-dark(var(--selection-bg-light), var(--selection-bg-dark));
+      --selection-fg: light-dark(var(--selection-fg-light), var(--selection-fg-dark));
+    }
 
     --serif: Georgia, "Times New Roman", serif;
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
@@ -31,7 +89,7 @@
 
 @layer reset {
   html {
-    color-scheme: dark;
+    color-scheme: light dark;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
@@ -839,11 +897,20 @@
 
 @layer print {
   @media print {
+    :root,
     html {
       color-scheme: light;
     }
 
     :root {
+      --background-light: #ffffff;
+      --surface-light: #f6f8f7;
+      --heading-light: #111111;
+      --text-light: #222222;
+      --muted-light: #555555;
+      --accent-light: #164b3e;
+      --border-light: #d0d7d4;
+
       --background: #ffffff;
       --surface: #f6f8f7;
       --heading: #111111;
