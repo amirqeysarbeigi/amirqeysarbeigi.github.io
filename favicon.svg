@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <style>
-    rect { fill: #f7f3ec; }
-    text { fill: #1c1612; }
-    .dot { fill: #a94825; }
+    rect { fill: #fafafa; }
+    text { fill: #0d0d0e; }
+    .dot { fill: #626268; }
     @media (prefers-color-scheme: dark) {
-      rect { fill: #14110f; }
-      text { fill: #f4eee6; }
-      .dot { fill: #e38c65; }
+      rect { fill: #0e0e0f; }
+      text { fill: #f4f4f5; }
+      .dot { fill: #8e8e96; }
     }
   </style>
   <rect width="64" height="64" rx="12"/>

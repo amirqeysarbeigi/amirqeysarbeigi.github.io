@@ -375,26 +375,173 @@
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
 
-  // Interactive cursor spotlight on research callout, publications, and projects
-  if (
-    motionOk &&
-    window.matchMedia &&
-    window.matchMedia("(hover: hover)").matches
-  ) {
-    const spotlightTargets = document.querySelectorAll(
-      ".callout, .publication, .project"
-    );
-    for (const card of spotlightTargets) {
-      card.addEventListener(
-        "pointermove",
-        (event) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty("--spot-x", `${event.clientX - rect.left}px`);
-          card.style.setProperty("--spot-y", `${event.clientY - rect.top}px`);
-        },
-        { passive: true }
-      );
+  // Interactive neural / graph field behind the hero
+  const canvas = document.querySelector("[data-hero-graph]");
+  const hero = document.getElementById("about");
+  if (canvas && hero && canvas.getContext) {
+    const ctx = canvas.getContext("2d");
+    const darkMQ = window.matchMedia("(prefers-color-scheme: dark)");
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let nodes = [];
+    let rafId = 0;
+    let isHeroVisible = true;
+    const pointer = { x: -9999, y: -9999, active: false };
+
+    const getPalette = () =>
+      darkMQ.matches
+        ? { node: "244, 244, 245", edge: "244, 244, 245", nodeAlpha: 0.34, edgeAlpha: 0.14, cursorAlpha: 0.34 }
+        : { node: "20, 20, 22", edge: "20, 20, 22", nodeAlpha: 0.28, edgeAlpha: 0.12, cursorAlpha: 0.28 };
+
+    const createNodes = () => {
+      const count = width < 640 ? 22 : 48;
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: (Math.random() - 0.5) * 0.28,
+        r: Math.random() * 1.15 + 0.9,
+      }));
+    };
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      width = Math.max(1, Math.round(rect.width));
+      height = Math.max(1, Math.round(rect.height));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (nodes.length === 0) createNodes();
+      else {
+        for (const n of nodes) {
+          n.x = Math.min(width, Math.max(0, n.x));
+          n.y = Math.min(height, Math.max(0, n.y));
+        }
+      }
+      if (!motionOk) draw();
+    };
+
+    const draw = () => {
+      ctx.clearRect(0, 0, width, height);
+      const { node, edge, nodeAlpha, edgeAlpha, cursorAlpha } = getPalette();
+      const maxEdgeDist = width < 640 ? 105 : 138;
+      const cursorDist = 175;
+
+      // Subtle graph edges between neighboring nodes
+      ctx.lineWidth = 0.8;
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < maxEdgeDist) {
+            const alpha = (1 - dist / maxEdgeDist) * edgeAlpha;
+            ctx.strokeStyle = `rgba(${edge}, ${alpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Faint edges connecting nearby nodes toward the pointer
+      if (pointer.active) {
+        ctx.lineWidth = 0.9;
+        for (const n of nodes) {
+          const dx = n.x - pointer.x;
+          const dy = n.y - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < cursorDist) {
+            const alpha = (1 - dist / cursorDist) * cursorAlpha;
+            ctx.strokeStyle = `rgba(${edge}, ${alpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(pointer.x, pointer.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Draw nodes (gently brightened near the pointer)
+      for (const n of nodes) {
+        let boost = 0;
+        if (pointer.active) {
+          const d = Math.hypot(n.x - pointer.x, n.y - pointer.y);
+          if (d < cursorDist) boost = (1 - d / cursorDist) * 0.42;
+        }
+        ctx.fillStyle = `rgba(${node}, ${(nodeAlpha + boost).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r + boost * 1.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    const tick = () => {
+      if (!isHeroVisible || document.hidden || !motionOk) {
+        rafId = 0;
+        return;
+      }
+      for (const n of nodes) {
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < 0 || n.x > width) n.vx *= -1;
+        if (n.y < 0 || n.y > height) n.vy *= -1;
+        // Whisper-soft attraction toward the pointer for tactile depth
+        if (pointer.active) {
+          const dx = pointer.x - n.x;
+          const dy = pointer.y - n.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 28 && dist < 175) {
+            n.x += (dx / dist) * 0.16;
+            n.y += (dy / dist) * 0.16;
+          }
+        }
+      }
+      draw();
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const ensureLoop = () => {
+      if (motionOk && isHeroVisible && !document.hidden && !rafId) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const updatePointer = (event) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = event.clientX - rect.left;
+      pointer.y = event.clientY - rect.top;
+      pointer.active = true;
+    };
+
+    hero.addEventListener("pointermove", updatePointer, { passive: true });
+    hero.addEventListener("pointerleave", () => {
+      pointer.active = false;
+    });
+    window.addEventListener("resize", resize, { passive: true });
+    document.addEventListener("visibilitychange", ensureLoop);
+    if (darkMQ.addEventListener) {
+      darkMQ.addEventListener("change", () => { if (!motionOk) draw(); });
     }
+
+    if ("IntersectionObserver" in window) {
+      const heroObserver = new IntersectionObserver(
+        (entries) => {
+          isHeroVisible = entries.some((e) => e.isIntersecting);
+          ensureLoop();
+        },
+        { threshold: 0 }
+      );
+      heroObserver.observe(hero);
+    }
+
+    resize();
+    ensureLoop();
   }
 
   // Fallback section scroll-reveal when native view() timelines are unsupported
