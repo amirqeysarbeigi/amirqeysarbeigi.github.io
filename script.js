@@ -375,10 +375,10 @@
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
 
-  // Interactive neural / graph field behind the hero
-  const canvas = document.querySelector("[data-hero-graph]");
-  const hero = document.getElementById("about");
-  if (canvas && hero && canvas.getContext) {
+  // Reusable interactive neural / graph field (hero + subtle Contact bookend)
+  const initGraphField = (canvas, host, options = {}) => {
+    if (!canvas || !host || !canvas.getContext) return;
+    const { desktopCount = 48, mobileCount = 22, alphaScale = 1 } = options;
     const ctx = canvas.getContext("2d");
     const darkMQ = window.matchMedia("(prefers-color-scheme: dark)");
     let width = 0;
@@ -386,16 +386,28 @@
     let dpr = 1;
     let nodes = [];
     let rafId = 0;
-    let isHeroVisible = true;
+    let isVisible = true;
     const pointer = { x: -9999, y: -9999, active: false };
 
     const getPalette = () =>
       darkMQ.matches
-        ? { node: "244, 244, 245", edge: "244, 244, 245", nodeAlpha: 0.34, edgeAlpha: 0.14, cursorAlpha: 0.34 }
-        : { node: "20, 20, 22", edge: "20, 20, 22", nodeAlpha: 0.28, edgeAlpha: 0.12, cursorAlpha: 0.28 };
+        ? {
+            node: "244, 244, 245",
+            edge: "244, 244, 245",
+            nodeAlpha: 0.34 * alphaScale,
+            edgeAlpha: 0.14 * alphaScale,
+            cursorAlpha: 0.34 * alphaScale,
+          }
+        : {
+            node: "20, 20, 22",
+            edge: "20, 20, 22",
+            nodeAlpha: 0.28 * alphaScale,
+            edgeAlpha: 0.12 * alphaScale,
+            cursorAlpha: 0.28 * alphaScale,
+          };
 
     const createNodes = () => {
-      const count = width < 640 ? 22 : 48;
+      const count = width < 640 ? mobileCount : desktopCount;
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -472,7 +484,7 @@
         let boost = 0;
         if (pointer.active) {
           const d = Math.hypot(n.x - pointer.x, n.y - pointer.y);
-          if (d < cursorDist) boost = (1 - d / cursorDist) * 0.42;
+          if (d < cursorDist) boost = (1 - d / cursorDist) * 0.42 * alphaScale;
         }
         ctx.fillStyle = `rgba(${node}, ${(nodeAlpha + boost).toFixed(3)})`;
         ctx.beginPath();
@@ -482,7 +494,7 @@
     };
 
     const tick = () => {
-      if (!isHeroVisible || document.hidden || !motionOk) {
+      if (!isVisible || document.hidden || !motionOk) {
         rafId = 0;
         return;
       }
@@ -507,7 +519,7 @@
     };
 
     const ensureLoop = () => {
-      if (motionOk && isHeroVisible && !document.hidden && !rafId) {
+      if (motionOk && isVisible && !document.hidden && !rafId) {
         rafId = window.requestAnimationFrame(tick);
       }
     };
@@ -519,8 +531,8 @@
       pointer.active = true;
     };
 
-    hero.addEventListener("pointermove", updatePointer, { passive: true });
-    hero.addEventListener("pointerleave", () => {
+    host.addEventListener("pointermove", updatePointer, { passive: true });
+    host.addEventListener("pointerleave", () => {
       pointer.active = false;
     });
     window.addEventListener("resize", resize, { passive: true });
@@ -530,19 +542,31 @@
     }
 
     if ("IntersectionObserver" in window) {
-      const heroObserver = new IntersectionObserver(
+      const observer = new IntersectionObserver(
         (entries) => {
-          isHeroVisible = entries.some((e) => e.isIntersecting);
+          isVisible = entries.some((e) => e.isIntersecting);
           ensureLoop();
         },
         { threshold: 0 }
       );
-      heroObserver.observe(hero);
+      observer.observe(host);
     }
 
     resize();
     ensureLoop();
-  }
+  };
+
+  initGraphField(
+    document.querySelector("[data-hero-graph]"),
+    document.getElementById("about"),
+    { desktopCount: 48, mobileCount: 22, alphaScale: 1 }
+  );
+
+  initGraphField(
+    document.querySelector("[data-contact-graph]"),
+    document.getElementById("contact"),
+    { desktopCount: 28, mobileCount: 14, alphaScale: 0.55 }
+  );
 
   // Fallback section scroll-reveal when native view() timelines are unsupported
   const supportsViewTimeline =

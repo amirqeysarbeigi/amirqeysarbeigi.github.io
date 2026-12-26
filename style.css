@@ -416,8 +416,9 @@
     padding-block: 84px 76px;
   }
 
-  /* Interactive neural/graph canvas behind hero */
-  .hero-graph {
+  /* Interactive neural/graph canvas behind hero & Contact bookend */
+  .hero-graph,
+  .contact-graph {
     position: absolute;
     inset-block-start: 0;
     inset-block-end: 0;
@@ -428,6 +429,15 @@
     pointer-events: none;
     mask-image: radial-gradient(ellipse 76% 74% at 64% 44%, black 0%, rgba(0, 0, 0, 0.55) 52%, transparent 92%);
     -webkit-mask-image: radial-gradient(ellipse 76% 74% at 64% 44%, black 0%, rgba(0, 0, 0, 0.55) 52%, transparent 92%);
+  }
+
+  .contact-section {
+    position: relative;
+  }
+
+  .contact-graph {
+    mask-image: radial-gradient(ellipse 72% 82% at 60% 50%, black 0%, rgba(0, 0, 0, 0.5) 50%, transparent 90%);
+    -webkit-mask-image: radial-gradient(ellipse 72% 82% at 60% 50%, black 0%, rgba(0, 0, 0, 0.5) 50%, transparent 90%);
   }
 
   .intro-copy {
@@ -851,8 +861,8 @@
 
   .btn-inline:hover,
   .btn-inline[data-copied="true"] {
-    color: var(--heading);
-    border-color: var(--accent);
+    color: var(--button-fg);
+    border-color: var(--button-border);
     background-color: var(--button-bg);
   }
 
@@ -1245,14 +1255,14 @@
   }
 
   .btn-copy:hover {
-    color: var(--heading);
-    border-color: var(--accent);
+    color: var(--button-fg);
+    border-color: var(--button-border);
     background-color: var(--button-bg);
   }
 
   .btn-copy[data-copied="true"] {
-    color: var(--accent);
-    border-color: var(--accent);
+    color: var(--button-fg);
+    border-color: var(--button-border);
     background-color: var(--button-bg);
   }
 
@@ -1646,7 +1656,8 @@
       padding: 0.15rem 0.55rem;
     }
 
-    .hero-graph {
+    .hero-graph,
+    .contact-graph {
       inset-inline: 0;
       inline-size: 100%;
       opacity: 0.65;
@@ -1769,6 +1780,7 @@
     .skip-link,
     .paper-grain,
     .hero-graph,
+    .contact-graph,
     .status-pill,
     .site-nav,
     .scroll-progress,
