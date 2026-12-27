@@ -19,6 +19,7 @@
   author={Moein Salimi and Babak Hosseini Mohtasham and Amin Aghakasiri and Mahdi Naieni and Amir Hossein Qeysarbeigi and Mohammad Masih Shalchian Nazer and Zahra Azar and Mahdi Jafari Siavoshani and Mohammad Hossein Rohban},
   year={2026},
   eprint={2604.16723},
+  note={Accepted at TMLR, 2026},
   archivePrefix={arXiv},
   primaryClass={cs.AI},
   url={https://arxiv.org/abs/2604.16723}
